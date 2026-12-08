@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cerrarModal(true);
         toast('Selección borrada', 'success');
     });
-    setInterval(() => { if (!document.hidden && !modalOpen) sync?.refresh(); }, 20000);
+    setInterval(() => { if (document.hidden) return; if (!document.hidden && !modalOpen) sync?.refresh(); }, 120000); // Disk IO: antes 20-30 s
     document.getElementById('btnShareAlbum')?.addEventListener('click', abrirCompartir);
 
     document.getElementById('compartirCerrar')?.addEventListener('click', cerrarCompartir);
